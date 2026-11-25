@@ -5,11 +5,12 @@ import { Clock, Phone, X } from "lucide-react";
 import { WhatsAppIcon } from "./Icons";
 import { site } from "@/lib/site";
 
-const DELAY_MS = 3000;
+/** Ziyaretçi bu kadar ekran boyu kaydırınca pencere açılır */
+const SCROLL_SCREENS = 1.5;
 const SEEN_KEY = "toaltech-contact-popup";
 
 /**
- * Sayfaya girişten 3 sn sonra açılan iletişim penceresi. WhatsApp butonu hazır
+ * Ziyaretçi sayfayı kaydırıp içeriği okumaya başladığında açılan iletişim penceresi. WhatsApp butonu hazır
  * mesajla açılır. Oturum başına bir kez gösterilir; çarpı, Esc veya dışarı
  * tıklamayla kapanır.
  */
@@ -22,15 +23,18 @@ export default function ContactPopup({ service }: { service: string }) {
     try {
       if (sessionStorage.getItem(SEEN_KEY)) return;
     } catch {}
-    const t = setTimeout(() => {
+    const onScroll = () => {
+      if (window.scrollY < window.innerHeight * SCROLL_SCREENS) return;
+      window.removeEventListener("scroll", onScroll);
       const el = dialog.current;
       if (!el || el.open || document.querySelector("dialog[open]")) return;
       el.showModal();
       try {
         sessionStorage.setItem(SEEN_KEY, "1");
       } catch {}
-    }, DELAY_MS);
-    return () => clearTimeout(t);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const close = () => dialog.current?.close();

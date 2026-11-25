@@ -35,6 +35,23 @@ export const organizationNode = {
   knowsAbout: ["Sosyal medya yönetimi", "Sosyal medya danışmanlığı", "Drone çekimi", "Havadan video ve fotoğraf", "Yazılım danışmanlığı", "Web tasarım", "SEO", "Yapay zeka arama optimizasyonu (GEO)", "Meta Ads", "Google Ads", "Ürün çekimi", "Reels ve reklam filmi prodüksiyonu"],
 };
 
+/**
+ * Ana sayfa dışındaki sayfalarda kuruluşun kısa tanımı: provider/author/publisher başvuruları
+ * sayfa tek başına okunduğunda da çözümlenebilsin diye her grafiğe eklenir.
+ */
+export const organizationRef = {
+  "@type": ["ProfessionalService", "Organization"],
+  "@id": ORG_ID,
+  name: site.name,
+  url: SITE_URL,
+  logo: organizationNode.logo,
+  image: organizationNode.image,
+  telephone: site.phoneTel,
+  email: site.email,
+  address: organizationNode.address,
+  sameAs: organizationNode.sameAs,
+};
+
 export const websiteNode = {
   "@type": "WebSite",
   "@id": WEBSITE_ID,
@@ -44,16 +61,23 @@ export const websiteNode = {
   publisher: { "@id": ORG_ID },
 };
 
-export const webPage = (path: string, name: string, description: string, type = "WebPage") => ({
+export const webPage = (path: string, name: string, description: string, type = "WebPage", dateModified: string = CONTENT_UPDATED) => ({
   "@type": type,
   "@id": `${abs(path)}#webpage`,
   url: abs(path),
   name,
   description,
   inLanguage: "tr-TR",
-  dateModified: CONTENT_UPDATED,
+  dateModified,
   isPartOf: { "@id": WEBSITE_ID },
   about: { "@id": ORG_ID },
+});
+
+/** Ana Sayfa > ... kırıntı yolu */
+export const breadcrumbNode = (path: string, items: { name: string; url: string }[]) => ({
+  "@type": "BreadcrumbList",
+  "@id": `${abs(path)}#breadcrumb`,
+  itemListElement: [{ name: "Ana Sayfa", url: "/" }, ...items].map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: abs(x.url) })),
 });
 
 type Faq = { q: string; a: string };
@@ -79,6 +103,7 @@ const offerCatalog = (s: S) => ({
 export const serviceHubGraph = (s: S, faqs: Faq[] = []) => ({
   "@context": CTX,
   "@graph": [
+    organizationRef,
     webPage(`/${s.slug}`, `İstanbul ${s.name}`, s.metaDescription),
     {
       "@type": "Service",
@@ -101,6 +126,7 @@ export const serviceDistrictGraph = (s: S, d: D, faqs: Faq[] = [], description?:
   return {
     "@context": CTX,
     "@graph": [
+      organizationRef,
       webPage(path, `${d.name} ${s.name}`, description ?? s.intro),
       {
         "@type": "Service",
@@ -126,24 +152,33 @@ export const itemListNode = (path: string, name: string, items: { name: string; 
   itemListElement: items.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, url: abs(x.url) })),
 });
 
+/** Kırıntı yolu sayfada görünmeyen tek seviyeli sayfaların kırıntı adları */
+const CRUMBS: Record<string, string> = { "/referanslar": "Referanslar", "/paketlerimiz": "Paketlerimiz", "/hizmetlerimiz": "Hizmetlerimiz", "/hakkimizda": "Hakkımızda", "/iletisim": "İletişim", "/blog": "Blog" };
+const crumbFor = (path: string) => (CRUMBS[path] ? [breadcrumbNode(path, [{ name: CRUMBS[path], url: path }])] : []);
+
 export const pageGraph = (path: string, name: string, description: string, type = "WebPage", extra: Record<string, unknown>[] = []) => ({
   "@context": CTX,
-  "@graph": [webPage(path, name, description, type), ...extra],
+  "@graph": [organizationRef, webPage(path, name, description, type), ...crumbFor(path), ...extra],
 });
+
+/** Blog liste sayfası: yazıların listesi */
+export const blogGraph = (name: string, description: string, items: { slug: string; title: string }[]) =>
+  pageGraph("/blog", name, description, "CollectionPage", [itemListNode("/blog", "ToalTech rehberleri", items.map((p) => ({ name: p.title, url: `/blog/${p.slug}` })))]);
 
 export const contactGraph = {
   "@context": CTX,
-  "@graph": [webPage("/iletisim", "İletişim | ToalTech", "ToalTech ile WhatsApp, telefon veya form üzerinden iletişime geçin.", "ContactPage")],
+  "@graph": [organizationRef, webPage("/iletisim", "İletişim | ToalTech", "ToalTech ile WhatsApp, telefon veya form üzerinden iletişime geçin.", "ContactPage"), ...crumbFor("/iletisim")],
 };
 export const aboutGraph = {
   "@context": CTX,
-  "@graph": [{ ...webPage("/hakkimizda", "Hakkımızda | ToalTech", "ToalTech: çekim, kurgu, tasarım, yazılım ve reklamı tek ekipte yürüten İstanbul merkezli dijital ajans.", "AboutPage"), mainEntity: { "@id": ORG_ID } }],
+  "@graph": [{ ...webPage("/hakkimizda", "Hakkımızda | ToalTech", "ToalTech: çekim, kurgu, tasarım, yazılım ve reklamı tek ekipte yürüten İstanbul merkezli dijital ajans.", "AboutPage"), mainEntity: { "@id": ORG_ID } }, organizationRef, ...crumbFor("/hakkimizda")],
 };
 
 export const articleGraph = (a: { slug: string; title: string; description: string; date: string; updated?: string; faq?: Faq[] }) => ({
   "@context": CTX,
   "@graph": [
-    webPage(`/blog/${a.slug}`, a.title, a.description),
+    organizationRef,
+    webPage(`/blog/${a.slug}`, a.title, a.description, "WebPage", a.updated ?? a.date),
     {
       "@type": "Article",
       "@id": `${abs(`/blog/${a.slug}`)}#article`,
@@ -152,39 +187,12 @@ export const articleGraph = (a: { slug: string; title: string; description: stri
       datePublished: a.date,
       dateModified: a.updated ?? a.date,
       inLanguage: "tr-TR",
-      author: { "@id": ORG_ID },
+      image: { "@type": "ImageObject", url: abs(`/blog/${a.slug}/opengraph-image`), width: 1200, height: 630 },
+      author: { "@type": "Organization", "@id": ORG_ID, name: site.name, url: SITE_URL },
       publisher: { "@id": ORG_ID },
       mainEntityOfPage: { "@id": `${abs(`/blog/${a.slug}`)}#webpage` },
     },
     ...(a.faq?.length ? [faqNode(`/blog/${a.slug}`, a.faq)] : []),
-  ],
-});
-
-/** Cam tablo sayfaları: WebPage + Service, sayfanın ana görseli ile */
-/** area.country: il sayfaları (Türkiye'nin ili); yoksa İstanbul ilçe/semt varsayılır */
-export const camTabloGraph = (path: string, name: string, description: string, area: { name: string; type: "City" | "AdministrativeArea" | "Place"; within?: string; country?: boolean }) => ({
-  "@context": CTX,
-  "@graph": [
-    {
-      ...webPage(path, name, description, path === "/cam-tablo" ? "CollectionPage" : "WebPage"),
-      primaryImageOfPage: { "@type": "ImageObject", url: abs("/cam-tablo/cam-tablo-salon-dekorasyon.webp"), width: 2560, height: 1429 },
-    },
-    {
-      "@type": "Service",
-      "@id": `${abs(path)}#service`,
-      name,
-      serviceType: "Cam tablo baskı ve satışı",
-      description,
-      url: abs(path),
-      provider: { "@id": ORG_ID },
-      ...(path === "/cam-tablo" ? {} : { isRelatedTo: { "@id": `${abs("/cam-tablo")}#service` } }),
-      areaServed:
-        area.type === "City"
-          ? [...istanbulAreaServed, { "@type": "Country", name: "Türkiye" }]
-          : area.country
-          ? { "@type": "AdministrativeArea", name: area.name, containedInPlace: { "@type": "Country", name: "Türkiye" } }
-          : { "@type": area.type, name: area.name, containedInPlace: area.within ? { "@type": "AdministrativeArea", name: area.within, containedInPlace: { "@type": "City", name: "İstanbul" } } : { "@type": "City", name: "İstanbul" } },
-    },
   ],
 });
 

@@ -132,7 +132,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       { q: "Sadece fotoğraf ya da sadece ham görüntü alabilir miyim?", a: "Evet. Yalnızca havadan fotoğraf, yalnızca ham video ya da kurgulanmış tanıtım filmi olarak ayrı ayrı teklif veriyoruz." },
       { q: "İstanbul dışında çekim yapıyor musunuz?", a: "Ağırlıklı olarak İstanbul'un iki yakasında çalışıyoruz. Tekirdağ, Kocaeli ve çevre iller için yol ve süre planını teklife ekleyerek çekim yapabiliyoruz." },
     ],
-    posts: ["drone-cekimi-fiyatlari-2026", "drone-cekimi-izni-nasil-alinir"],
+    posts: ["drone-cekimi-fiyatlari-2026", "drone-cekimi-izni-nasil-alinir", "emlak-icin-drone-cekimi"],
     related: ["sosyal-medya-yonetimi", "urun-cekimi", "web-tasarim"],
   },
 
@@ -220,7 +220,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       { q: "Bir yazılım projesi ne kadar sürer?", a: "Kurumsal bir web sitesi 2-4 hafta, e-ticaret sitesi içeriğe göre 3-6 hafta sürer. İşletmeye özel paneller kapsamına göre birkaç haftadan birkaç aya kadar değişir; süreyi analiz sonunda yazılı olarak veriyoruz." },
       { q: "Toplantıları yüz yüze yapabiliyor muyuz?", a: "Evet. İstanbul genelinde ofisinize gelerek ilk analiz toplantısını yerinde yapabiliyoruz; sonraki süreç online toplantı ve WhatsApp üzerinden ilerliyor." },
     ],
-    posts: ["yazilim-danismanligi-nedir"],
+    posts: ["yazilim-danismanligi-nedir", "web-sitesi-yaptirirken-nelere-dikkat-edilmeli"],
     related: ["web-tasarim", "seo-hizmeti", "reklam-danismanligi"],
   },
 
@@ -291,7 +291,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       { q: "İçerikleri paylaşmadan önce görebiliyor muyum?", a: "Evet. Aylık takvim ve hazırlanan içerikler yayından önce onayınıza sunulur; onaylamadığınız içerik paylaşılmaz." },
       { q: "Ne kadar sürede sonuç alınır?", a: "Düzenli paylaşımla ilk 4-8 haftada etkileşimde değişim görülür. Kalıcı büyüme için en az üç aylık bir dönem gerekir; reklamla desteklenen hesaplarda mesaj ve talep daha erken gelir." },
     ],
-    posts: ["sosyal-medya-yonetimi-fiyatlari-2026", "restoran-sosyal-medya-yonetimi-nasil-yapilir", "instagram-reklam-butcesi-ne-kadar-olmali"],
+    posts: ["sosyal-medya-yonetimi-fiyatlari-2026", "sosyal-medya-ajansi-nasil-secilir", "restoran-sosyal-medya-yonetimi-nasil-yapilir"],
     related: ["sosyal-medya-danismanligi", "reklam-danismanligi", "drone-cekimi"],
   },
 
@@ -366,7 +366,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       { q: "Reklam danışmanlığı da veriyor musunuz?", a: "Evet. Meta (Instagram ve Facebook) ve Google Ads için hedefleme, kreatif ve bütçe planlaması yapıyoruz; ayrıntılar reklam danışmanlığı sayfamızda." },
       { q: "Ekibimize eğitim veriyor musunuz?", a: "Evet. Telefonla çekim, Reels kurgusu, hikâye kullanımı ve mesaj yönetimi konularında işletmenizde uygulamalı eğitim veriyoruz." },
     ],
-    posts: ["sosyal-medya-danismanligi-nedir", "sosyal-medya-yonetimi-fiyatlari-2026", "instagram-reklam-butcesi-ne-kadar-olmali"],
+    posts: ["sosyal-medya-danismanligi-nedir", "sosyal-medya-ajansi-nasil-secilir", "sosyal-medya-yonetimi-fiyatlari-2026"],
     related: ["sosyal-medya-yonetimi", "reklam-danismanligi", "cafe-sosyal-medya-danismanligi"],
   },
 
@@ -538,6 +538,105 @@ export const serviceContent: Record<string, ServiceContent> = {
     ],
     posts: ["instagram-reklam-butcesi-ne-kadar-olmali", "drone-cekimi-fiyatlari-2026"],
     related: ["reklam-ajansi", "drone-cekimi", "sosyal-medya-yonetimi"],
+  },
+
+  "web-tasarim": {
+    title: "İstanbul Web Tasarım: Kurumsal Site ve E-Ticaret",
+    eyebrow: "İstanbul · Kurumsal site · E-ticaret · Landing page",
+    answer:
+      "Web tasarım; işletmenizin internetteki adresinin planlanması, tasarlanması, kodlanması ve yayına alınmasıdır. ToalTech, İstanbul'daki işletmeler için kurumsal web sitesi, e-ticaret sitesi ve reklam açılış sayfası (landing page) hazırlar. Siteyi telefonda hızlı açılacak, Google'ın okuyabileceği ve ziyaretçiyi WhatsApp'a, telefona ya da teklif formuna yönlendirecek şekilde kurar; yayından sonra bakımını da üstleniriz.",
+    highlights: [
+      { v: "Mobil", l: "önce telefon ekranı için tasarım" },
+      { v: "Hız", l: "Core Web Vitals'a uygun yapı" },
+      { v: "SEO", l: "altyapı hazır teslim" },
+      { v: "Bakım", l: "hosting, SSL ve güncelleme" },
+    ],
+    useCasesTitle: "Hangi tür web siteleri yapıyoruz?",
+    useCasesLead: "Sitenin türü, ziyaretçiden ne yapmasını istediğinize göre belirlenir. En sık kurduğumuz yapılar:",
+    useCases: [
+      { icon: Building2, title: "Kurumsal web sitesi", text: "Firmanızı, hizmetlerinizi ve iletişim bilgilerinizi anlatan çok sayfalı site. Her hizmet için ayrı sayfa açılır ki Google her birini ayrı aramada gösterebilsin." },
+      { icon: ShoppingCart, title: "E-ticaret sitesi", text: "Ürün kataloğu, sepet, ödeme ve kargo adımlarıyla çevrimiçi satış. Ödeme altyapısı ve kargo entegrasyonu ihtiyaca göre seçilir." },
+      { icon: Target, title: "Landing page (açılış sayfası)", text: "Google ve Instagram reklamlarından gelen ziyaretçi için tek amaca odaklı sayfa: tek teklif, tek form ya da tek WhatsApp butonu." },
+      { icon: UtensilsCrossed, title: "Restoran, kafe ve otel sitesi", text: "Menü, fotoğraf galerisi, konum ve rezervasyon bağlantısı öne çıkar; Google Haritalar profilinizle aynı bilgileri taşır." },
+      { icon: Camera, title: "Portfolyo ve tanıtım sitesi", text: "Mimar, fotoğrafçı, klinik ya da danışman gibi işini görselle ve referansla anlatan meslekler için sade, hızlı açılan yapı." },
+      { icon: SearchCheck, title: "Mevcut sitenin yenilenmesi", text: "Yavaş açılan, telefonda bozulan ya da Google'da görünmeyen siteler için: eski adresler korunarak tasarım ve altyapı yenilenir." },
+    ],
+    stepDetails: [
+      "İşletmenizi, hedef müşterinizi ve sitenin ne işe yarayacağını konuşuruz; sayfa listesini ve hangi içeriğin kimden geleceğini yazılı hale getiririz.",
+      "Ana sayfa ve bir iç sayfanın tasarımını gösteririz; renk, yazı tipi ve yerleşim onayınızdan sonra diğer sayfalara geçilir.",
+      "Onaylanan tasarım kodlanır; başlıklar, açıklamalar, site haritası ve yapısal veri gibi SEO ayarları bu aşamada kurulur.",
+      "Site telefon, tablet ve bilgisayarda test edilir, alan adınıza bağlanıp yayına alınır; içerik güncellemeyi nasıl yapacağınızı gösteririz.",
+    ],
+    sections: [
+      {
+        h2: "İyi bir web sitesi neye benzer?",
+        p: [
+          "Ziyaretçi bir siteye girdiğinde ilk birkaç saniyede üç şeyi anlamak ister: burası ne yapıyor, bana uygun mu ve nasıl ulaşırım. Bu üç sorunun cevabı ilk ekranda yoksa tasarımın ne kadar şık olduğunun önemi kalmaz.",
+          "Yerel işletme sitelerine gelen ziyaretlerin önemli bir bölümü telefondan yapılır. Bu yüzden tasarıma bilgisayar ekranından değil telefon ekranından başlarız: yazılar yakınlaştırmadan okunmalı, butonlara parmakla rahat basılmalı ve arama ile WhatsApp butonu her zaman el altında olmalıdır.",
+        ],
+        list: [
+          "İlk ekranda ne yaptığınız ve nasıl ulaşılacağı görünür",
+          "Telefonda yatay kaydırma, küçük yazı ya da üst üste binen öğe olmaz",
+          "Her hizmetin kendi sayfası ve kendi başlığı vardır",
+          "Sayfa, görseller yüklenirken zıplamaz",
+          "İletişim bilgileri her sayfada aynı ve tıklanabilirdir",
+        ],
+      },
+      {
+        h2: "Hazır tema mı, özel tasarım mı?",
+        p: [
+          "Hazır tema daha hızlı ve daha düşük bütçeyle yayına alınır; standart bir kurumsal site için çoğu zaman yeterlidir. Sınırı, sizin işinize özel bir akış gerektiğinde ortaya çıkar: özel bir teklif formu, rezervasyon adımı ya da başka bir yazılımla veri alışverişi gibi.",
+          "Özel tasarımda sayfalar işletmenizin içeriğine göre sıfırdan çizilir ve yalnızca kullanılan kod yüklenir; bu genellikle daha hızlı açılan ve ileride genişletmesi daha kolay bir site demektir. Hangisinin size uygun olduğunu ilk görüşmede, sayfa listesine ve ihtiyaçlara bakarak birlikte belirleriz.",
+        ],
+      },
+      {
+        h2: "Site hızı ve Google sıralaması",
+        p: [
+          "Google, sayfa deneyimini Core Web Vitals adını verdiği üç ölçümle değerlendirir: en büyük içeriğin ne kadar sürede göründüğü (LCP), sayfanın tıklamaya ne kadar çabuk tepki verdiği (INP) ve yüklenirken öğelerin ne kadar kaydığı (CLS). Yavaş açılan sayfada ziyaretçi beklemeden çıkar; bu hem satış hem görünürlük kaybıdır.",
+          "Hız, tasarım bittikten sonra eklenen bir ayar değildir; baştan verilen kararlarla belirlenir. Görsellerin doğru boyutta ve modern formatta sunulması, videoların ancak ekrana gelince yüklenmesi ve gereksiz eklenti kullanılmaması bu kararların başında gelir.",
+        ],
+      },
+      {
+        h2: "SEO altyapısı hazır teslim ne demek?",
+        p: [
+          "Güzel görünen bir site, Google onu okuyamıyorsa müşteri getirmez. Teslim ettiğimiz sitede arama motorlarının ihtiyaç duyduğu temel yapı kurulmuş olur; siz yalnızca içerik eklemeye devam edersiniz.",
+        ],
+        list: [
+          "Her sayfaya özel başlık ve açıklama",
+          "Tek H1 ve düzenli başlık sıralaması",
+          "Site haritası (sitemap.xml) ve robots.txt",
+          "Yapısal veri (işletme, hizmet ve sık sorulan sorular)",
+          "Search Console kurulumu ve site haritasının gönderilmesi",
+          "Eski site varsa eski adreslerin yeni adreslere yönlendirilmesi",
+        ],
+      },
+      {
+        h2: "Yayından sonra ne olur?",
+        p: [
+          "Bir web sitesi yayına alındığı gün bitmiş sayılmaz. Alan adının ve SSL sertifikasının yenilenmesi, yedekleme, güvenlik güncellemeleri ve içerik değişiklikleri düzenli takip ister.",
+          "Alan adı ve hosting hesapları işletmenizin adına açılır; site, içerik ve görseller size aittir. Bakımı biz üstlensek de çalışma bittiğinde tüm erişim bilgileri sizde kalır.",
+        ],
+      },
+    ],
+    priceTitle: "Web tasarım fiyatı neye göre değişir?",
+    priceFactors: [
+      { t: "Sayfa sayısı", d: "Tek sayfalık tanıtım sitesi ile çok sayfalı kurumsal site farklı emek ister." },
+      { t: "Tasarımın türü", d: "Hazır tema üzerinde uyarlama ya da sıfırdan özel tasarım." },
+      { t: "E-ticaret ve entegrasyon", d: "Ödeme, kargo, muhasebe ya da stok sistemiyle bağlantı." },
+      { t: "İçerik üretimi", d: "Metinlerin yazılması, fotoğraf ve video çekimi sizde mi, bizde mi?" },
+      { t: "Dil sayısı", d: "Yalnızca Türkçe ya da birden fazla dilde site." },
+      { t: "Bakım kapsamı", d: "Yalnızca hosting ve güvenlik ya da düzenli içerik güncellemesi." },
+    ],
+    faq: [
+      { q: "Web tasarım nedir?", a: "Bir web sitesinin planlanması, görsel tasarımının yapılması, kodlanması ve yayına alınması sürecidir. İyi bir web tasarımı yalnızca görünüşü değil, sitenin hızını, telefonda kullanımını ve arama motorlarında bulunabilirliğini de kapsar." },
+      { q: "Web sitesi için bizden ne istiyorsunuz?", a: "Logonuz, firmanızı ve hizmetlerinizi anlatan bilgiler, varsa fotoğraflarınız ve iletişim bilgileriniz yeterlidir. Metin ve fotoğrafınız yoksa metinleri birlikte yazabilir, çekimi kendi ekibimizle yapabiliriz." },
+      { q: "Mevcut sitemi yenilerken Google sıralamam düşer mi?", a: "Doğru yapılırsa kalıcı bir kayıp beklenmez. Eski sayfa adresleri korunur ya da yeni adreslere kalıcı olarak yönlendirilir; başlıklar ve içerik taşınır. Yenileme öncesinde sitenin hangi sayfalarının ziyaret aldığına birlikte bakarız." },
+      { q: "Alan adı ve hosting kimin adına olur?", a: "İşletmenizin adına. Alan adı, hosting hesabı, site dosyaları ve içerikler size aittir; biz yetkili olarak yönetiriz ve çalışma bittiğinde erişim bilgileri sizde kalır." },
+      { q: "Siteyi kendim güncelleyebilir miyim?", a: "Evet. Site, metin ve görselleri kendiniz değiştirebileceğiniz şekilde teslim edilir ve nasıl yapılacağı gösterilir. İsterseniz güncellemeleri aylık bakım kapsamında biz yaparız." },
+      { q: "Web sitesi tek başına müşteri getirir mi?", a: "Site, müşterinin sizi bulduğunda karar verdiği yerdir; ziyaretçiyi getiren ise arama motoru görünürlüğü, Google işletme profili, sosyal medya ve reklamdır. Bu yüzden siteyi SEO altyapısı hazır teslim ediyor, isterseniz SEO ve reklam tarafını da aynı ekiple yürütüyoruz." },
+    ],
+    posts: ["web-sitesi-yaptirirken-nelere-dikkat-edilmeli"],
+    related: ["seo-hizmeti", "yazilim-danismanligi", "sosyal-medya-yonetimi"],
   },
 };
 

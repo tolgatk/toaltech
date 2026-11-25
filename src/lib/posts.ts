@@ -52,3 +52,19 @@ const basePosts: Post[] = [
 export const posts: Post[] = [...guidePosts, ...basePosts];
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
+
+/** Aynı konu kümesindeki hizmetler: bir yazının "ilgili rehberler" listesi küme dışına çıkmaz */
+const CLUSTERS = [
+  ["/drone-cekimi", "/reklam-filmi-cekimi", "/urun-cekimi"],
+  ["/sosyal-medya-yonetimi", "/sosyal-medya-danismanligi", "/restoran-sosyal-medya-danismanligi", "/cafe-sosyal-medya-danismanligi", "/reklam-danismanligi", "/reklam-ajansi"],
+  ["/web-tasarim", "/yazilim-danismanligi", "/seo-hizmeti"],
+];
+
+/** Önce aynı hizmete, sonra aynı kümeye bağlı yazılar */
+export function relatedPosts(p: Post, limit = 4) {
+  const cluster = CLUSTERS.find((c) => c.includes(p.hub)) ?? [p.hub];
+  return posts
+    .filter((x) => x.slug !== p.slug && cluster.includes(x.hub))
+    .sort((a, b) => Number(b.hub === p.hub) - Number(a.hub === p.hub))
+    .slice(0, limit);
+}

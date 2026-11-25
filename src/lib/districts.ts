@@ -90,3 +90,64 @@ export const venues: District[] = [
 /** İlçeler ve fuar alanları birlikte */
 export const places: District[] = [...districts, ...venues];
 export const getPlace = (slug: string) => places.find((d) => d.slug === slug);
+
+/**
+ * İlçelerin sınır komşuları (Adalar için vapurla bağlı olduğu ilçeler).
+ * "Yakın ilçeler" bağlantıları buradan üretilir; listede olmayan ilçe yakın diye gösterilmez.
+ */
+const neighbors: Record<string, string[]> = {
+  adalar: ["kadikoy", "maltepe", "kartal"],
+  arnavutkoy: ["catalca", "buyukcekmece", "esenyurt", "basaksehir", "eyupsultan"],
+  atasehir: ["kadikoy", "uskudar", "umraniye", "maltepe", "sancaktepe"],
+  avcilar: ["kucukcekmece", "esenyurt", "beylikduzu", "basaksehir"],
+  bagcilar: ["bahcelievler", "gungoren", "esenler", "basaksehir", "kucukcekmece"],
+  bahcelievler: ["bakirkoy", "bagcilar", "gungoren", "kucukcekmece"],
+  bakirkoy: ["bahcelievler", "zeytinburnu", "gungoren", "kucukcekmece"],
+  basaksehir: ["kucukcekmece", "bagcilar", "esenyurt", "avcilar", "arnavutkoy", "esenler", "sultangazi", "eyupsultan"],
+  bayrampasa: ["esenler", "gaziosmanpasa", "eyupsultan", "zeytinburnu"],
+  besiktas: ["sisli", "sariyer", "kagithane", "beyoglu"],
+  beykoz: ["uskudar", "umraniye", "cekmekoy", "sile"],
+  beylikduzu: ["esenyurt", "avcilar", "buyukcekmece"],
+  beyoglu: ["sisli", "besiktas", "kagithane", "fatih"],
+  buyukcekmece: ["beylikduzu", "esenyurt", "arnavutkoy", "catalca", "silivri"],
+  catalca: ["silivri", "buyukcekmece", "arnavutkoy"],
+  cekmekoy: ["umraniye", "sancaktepe", "beykoz", "sile"],
+  esenler: ["bagcilar", "gungoren", "bayrampasa", "gaziosmanpasa", "sultangazi", "basaksehir", "zeytinburnu"],
+  esenyurt: ["beylikduzu", "avcilar", "buyukcekmece", "basaksehir", "arnavutkoy"],
+  eyupsultan: ["kagithane", "gaziosmanpasa", "sultangazi", "bayrampasa", "fatih", "sariyer", "basaksehir", "arnavutkoy"],
+  fatih: ["zeytinburnu", "eyupsultan", "beyoglu"],
+  gaziosmanpasa: ["sultangazi", "eyupsultan", "bayrampasa", "esenler"],
+  gungoren: ["bahcelievler", "bagcilar", "esenler", "zeytinburnu", "bakirkoy"],
+  kadikoy: ["uskudar", "atasehir", "maltepe"],
+  kagithane: ["sisli", "besiktas", "beyoglu", "eyupsultan", "sariyer"],
+  kartal: ["maltepe", "pendik", "sultanbeyli", "sancaktepe"],
+  kucukcekmece: ["bakirkoy", "bahcelievler", "avcilar", "basaksehir", "bagcilar"],
+  maltepe: ["kadikoy", "atasehir", "kartal", "sancaktepe"],
+  pendik: ["kartal", "tuzla", "sultanbeyli", "sancaktepe", "sile"],
+  sancaktepe: ["atasehir", "umraniye", "cekmekoy", "sultanbeyli", "kartal", "maltepe", "pendik"],
+  sariyer: ["besiktas", "sisli", "kagithane", "eyupsultan"],
+  silivri: ["catalca", "buyukcekmece"],
+  sultanbeyli: ["sancaktepe", "kartal", "pendik"],
+  sultangazi: ["gaziosmanpasa", "eyupsultan", "esenler", "basaksehir"],
+  sile: ["beykoz", "cekmekoy", "pendik"],
+  sisli: ["besiktas", "kagithane", "beyoglu", "sariyer"],
+  tuzla: ["pendik"],
+  umraniye: ["uskudar", "atasehir", "sancaktepe", "cekmekoy", "beykoz"],
+  uskudar: ["kadikoy", "atasehir", "umraniye", "beykoz"],
+  zeytinburnu: ["bakirkoy", "gungoren", "fatih", "bayrampasa", "esenler"],
+};
+
+/**
+ * İlçeye yakınlık sırasıyla diğer ilçeler: önce sınır komşuları, liste kısa kalırsa komşuların komşuları.
+ * `allow` ile sayfası olmayan ilçeler elenir.
+ */
+export function nearbyDistricts(slug: string, allow: (slug: string) => boolean, min = 6): District[] {
+  const first = neighbors[slug] ?? [];
+  const second = first.flatMap((n) => neighbors[n] ?? []).filter((n) => n !== slug && !first.includes(n));
+  const direct = first.filter(allow);
+  const order = direct.length >= min ? direct : [...new Set([...first, ...second])].filter(allow).slice(0, Math.max(min, direct.length));
+  return order.map((n) => districts.find((d) => d.slug === n)).filter((d): d is District => !!d);
+}
+
+/** Boğaz'a kıyısı olan ilçeler (drone uçuş notlarında Boğaz hattı yalnızca bunlarda anılır) */
+export const BOSPHORUS = new Set(["besiktas", "sariyer", "beykoz", "uskudar", "beyoglu"]);

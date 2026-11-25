@@ -3,12 +3,17 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container, PageHero } from "@/components/ui";
 import { posts } from "@/lib/posts";
+import JsonLd from "@/components/JsonLd";
+import { blogGraph } from "@/lib/schema";
 
-export const metadata: Metadata = { title: "Blog: Fiyatlar, Rehberler ve İpuçları", description: "Drone çekimi fiyatları ve izni, yazılım danışmanlığı, sosyal medya yönetimi fiyatları ve Instagram reklam bütçesi hakkında kısa ve net rehberler.", alternates: { canonical: "/blog" } };
+const TITLE = "Blog: Fiyatlar, Rehberler ve İpuçları";
+const DESC = "Drone çekimi fiyatları ve izni, yazılım danışmanlığı, sosyal medya yönetimi fiyatları ve Instagram reklam bütçesi hakkında kısa ve net rehberler.";
+export const metadata: Metadata = { title: TITLE, description: DESC, alternates: { canonical: "/blog" } };
 
 export default function Page() {
   return (
     <>
+      <JsonLd data={blogGraph(TITLE, DESC, posts)} />
       <PageHero eyebrow="Blog" title="Rehberler ve Fiyat Yazıları" desc="İşletmelerin en çok sorduğu sorulara kısa ve net cevaplar." />
       <Container className="grid gap-6 py-12 md:grid-cols-2">
         {posts.map((p) => (

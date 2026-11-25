@@ -297,4 +297,231 @@ export const guidePosts: Post[] = [
       { q: "Danışmanlıktan yönetime geçilebilir mi?", a: "Evet. Plan hazır olduğu için geçiş kolaydır; aynı ekip çekim, kurgu ve paylaşımı da üstlenir." },
     ],
   },
+  {
+    slug: "emlak-icin-drone-cekimi",
+    title: "Emlak İçin Drone Çekimi: İlanı Öne Çıkaran 7 Plan",
+    h1: "Emlak İçin Drone Çekimi Rehberi",
+    description: "Daire, villa, arsa ve konut projesi tanıtımında drone çekimi nasıl planlanır? Çekilmesi gereken 7 plan, en uygun saat, teslim formatları ve çekimden önce hazırlanacaklar.",
+    date: "2026-11-25",
+    hub: "/drone-cekimi",
+    sections: [
+      {
+        h2: "Kısa cevap",
+        p: [
+          "Emlak tanıtımında drone çekimi, yerden çekilen fotoğrafın gösteremediği üç şeyi gösterir: mülkün gerçek büyüklüğünü, konumunu ve çevresini. Alıcı ana yola, sahile, okula ya da metroya mesafeyi tek planda görür. İyi bir emlak çekimi rastgele uçuş değildir; önceden belirlenmiş bir plan listesi, doğru saat ve ilan sitesi ile sosyal medya için ayrı formatlarda teslim gerektirir.",
+          "Bu yazı çekimin nasıl planlanacağını anlatır. Uçuş kuralları ve izin süreci için drone çekimi izni rehberimize, fiyat tarafı için drone çekimi fiyatları yazımıza bakabilirsiniz.",
+        ],
+      },
+      {
+        h2: "Hangi mülklerde fark yaratır?",
+        p: ["Her ilan için drone çekimi gerekmez. Havadan görüntü, mülkün değerinin bir kısmı konumdan ya da araziden geliyorsa işe yarar."],
+        list: [
+          "Villa ve müstakil ev: bahçe, havuz, otopark ve komşu parsellerle ilişki",
+          "Arsa ve tarla: parsel sınırı, yola cephe, eğim ve çevredeki yapılaşma",
+          "Konut projesi ve site: blokların yerleşimi, sosyal alanlar, peyzaj",
+          "Deniz, göl ya da orman manzaralı daire: manzaranın gerçekten ne kadar açık olduğu",
+          "Ticari mülk, depo ve fabrika: kapalı alan, yükleme sahası ve ana yola bağlantı",
+        ],
+      },
+      {
+        h2: "Çekilmesi gereken 7 plan",
+        p: ["Çekimden önce plan listesi çıkarmak, sahada geçen süreyi kısaltır ve kurguda eksik görüntü kalmasını önler."],
+        list: [
+          "Geniş açılış planı: mülk ve çevresi tek karede",
+          "Yaklaşma planı: uzaktan mülke doğru yavaş ilerleme",
+          "Çevresinde tur: binanın dört cephesi kesintisiz",
+          "Kuşbakışı plan: parselin sınırları ve yerleşim tam tepeden",
+          "Konum planı: mülkten ana yola, sahile ya da merkeze doğru dönüş",
+          "Detay planı: havuz, teras, bahçe ya da çatı",
+          "Kapanış planı: mülkten yükselerek uzaklaşma",
+        ],
+      },
+      {
+        h2: "En uygun çekim saati",
+        p: [
+          "Öğle saatlerinde güneş tepededir; gölgeler sert, renkler soluk çıkar. Emlak çekiminde çoğunlukla sabahın erken saatleri ya da gün batımından önceki saat tercih edilir: ışık yumuşaktır, cephe ve bahçe daha sıcak görünür.",
+          "Saat seçerken cephenin yönüne bakılır. Doğuya bakan cephe sabah, batıya bakan cephe akşamüstü ışık alır. Rüzgâr ve yağış çekimi doğrudan etkilediği için tarih belirlenirken yedek bir gün de konuşulmalıdır.",
+        ],
+      },
+      {
+        h2: "Teslim: ilan sitesi ve sosyal medya ayrı formattır",
+        p: [
+          "İlan sitelerinde ve web sitesinde yatay video ile yüksek çözünürlüklü fotoğraf kullanılır. Instagram Reels ve TikTok için aynı görüntülerden dikey bir versiyon ayrıca kurgulanır; yatay videoyu dikeye kırpmak çoğu zaman mülkü kadraj dışında bırakır.",
+          "Teklif alırken kaç video, kaç fotoğraf ve hangi formatların teslim edileceğini yazılı isteyin. Ham görüntü teslimi ile kurgulu, müzikli ve yazılı tanıtım filmi farklı işlerdir.",
+        ],
+      },
+      {
+        h2: "Çekimden önce hazırlanacaklar",
+        p: ["Çekim günü sahada kaybedilen zamanın büyük kısmı önceden halledilebilecek küçük eksiklerden kaynaklanır."],
+        list: [
+          "Mülkün konumunu önceden paylaşın; uçuşa uygunluk ve izin gerekip gerekmediği çekimden önce kontrol edilir",
+          "Bahçe, havuz ve teras temiz ve düzenli olsun",
+          "Otoparktaki araçlar ve çöp konteynerleri mümkünse kadraj dışına alınsın",
+          "Site ya da apartman yönetimine çekim günü haber verilsin",
+          "Komşu parsellerin ve kişilerin mahremiyeti gözetilsin; yüzler ve plakalar kurguda öne çıkarılmaz",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Emlak drone çekimi ne kadar sürer?", a: "Tek bir mülkte sahadaki çekim çoğunlukla bir iki saat içinde tamamlanır; süre mülkün büyüklüğüne, istenen plan sayısına ve hava koşuluna göre değişir. Kurgu ve teslim süresi ayrıca planlanır." },
+      { q: "Her yerde drone uçurulabilir mi?", a: "Hayır. Havalimanı, askeri alan ve bazı kamu binalarının çevresinde uçuş kısıtlıdır ya da izne tabidir. Bu yüzden çekim noktası önceden kontrol edilir; ayrıntılar için drone çekimi izni rehberimize bakabilirsiniz." },
+      { q: "Daire içinde drone ile çekim yapılır mı?", a: "İç mekânda küçük FPV drone ile odadan odaya kesintisiz geçiş çekilebilir. Bu, dış çekimden farklı bir ekipman ve pilotluk gerektirir; istenip istenmediğini çekimden önce belirtmek gerekir." },
+      { q: "Çekilen görüntüleri ilanda ve reklamda kullanabilir miyim?", a: "Kullanım kapsamı teklif aşamasında yazılı olarak belirlenir. İlan, web sitesi ve sosyal medya kullanımı ile ücretli reklamda kullanım farklı kalemler olabilir; teklif alırken sorun." },
+    ],
+  },
+  {
+    slug: "sosyal-medya-ajansi-nasil-secilir",
+    title: "Sosyal Medya Ajansı Nasıl Seçilir? 10 Soruluk Kontrol",
+    h1: "Sosyal Medya Ajansı Nasıl Seçilir?",
+    description: "Sosyal medya ajansı seçerken nelere bakılır? Ajansın gerçekten ne yaptığını anlamak için 10 soru, sözleşmede olması gerekenler ve uzak durulacak vaatler.",
+    date: "2026-11-25",
+    hub: "/sosyal-medya-yonetimi",
+    sections: [
+      {
+        h2: "Kısa cevap",
+        p: [
+          "İyi bir sosyal medya ajansını takipçi sayısı ya da şık sunumu değil, üç şey ayırır: içeriği kendisinin üretmesi (çekim ve kurgu dahil), ne yapacağını ay başında yazılı olarak göstermesi ve sonucu sizin işinize yarayan ölçülerle raporlaması. Hesapların ve içeriklerin size ait kalması ise pazarlık konusu bile olmamalıdır.",
+          "Aşağıdaki sorular, teklif aşamasında iki ajansı aynı ölçüyle karşılaştırmanız için hazırlandı.",
+        ],
+      },
+      {
+        h2: "Önce kendi ihtiyacınızı netleştirin",
+        p: [
+          "Ajanslar farklı işleri aynı isimle satar. Biri yalnızca tasarım gönderisi hazırlar, diğeri çekime gelir, bir başkası yalnızca reklam yönetir. Görüşmeye gitmeden önce ne istediğinizi yazmak, teklifleri karşılaştırılabilir kılar.",
+        ],
+        list: [
+          "Hedefiniz nedir: bilinirlik, mesaj ve rezervasyon, ya da çevrimiçi satış?",
+          "İçerik için fotoğraf ve videonuz var mı, yoksa çekim gerekiyor mu?",
+          "Reklam verilecek mi; aylık reklam bütçeniz ayrı olarak belli mi?",
+          "Yorum ve mesajlara kim cevap verecek?",
+          "İçerik onayını sizin tarafınızda kim, ne kadar sürede verecek?",
+        ],
+      },
+      {
+        h2: "Ajansa sorulacak 10 soru",
+        p: ["Bu sorulara net cevap alamıyorsanız, çalışma başladıktan sonra da net cevap alamazsınız."],
+        list: [
+          "Çekimi kendi ekibiniz mi yapıyor, ayda kaç kez geliyorsunuz?",
+          "Reels kurgusu, altyazı ve müzik seçimi kimde?",
+          "Aylık kaç gönderi, kaç Reels ve kaç hikâye üretiyorsunuz?",
+          "İçerik takvimini yayından önce görüp onaylayabiliyor muyum?",
+          "Hesabım, reklam hesabım ve içerikler kimin adına olacak?",
+          "Reklam bütçesi yönetim ücretine dahil mi, ayrı mı?",
+          "Aylık raporda hangi rakamlar yer alıyor?",
+          "Benim sektörümde ya da benzer bir işletmede yaptığınız işi gösterebilir misiniz?",
+          "Günlük iletişimde muhatabım kim olacak?",
+          "Sözleşme süresi ne kadar ve çalışmayı nasıl sonlandırabilirim?",
+        ],
+      },
+      {
+        h2: "Portföye nasıl bakılır?",
+        p: [
+          "Ajansın kendi hesabı değil, yönettiği müşteri hesapları fikir verir. Hesaplara girip son üç ayın paylaşımlarına bakın: içerikler gerçekten o işletmede mi çekilmiş, yoksa stok görsel mi? Paylaşımlar düzenli mi? Yorumlara cevap verilmiş mi?",
+          "Takipçi sayısı tek başına bir şey söylemez. Küçük ama yerel bir kitleye hitap eden, mesaj ve rezervasyon getiren hesap; büyük ama ilgisiz bir kitleye sahip hesaptan daha değerlidir.",
+        ],
+      },
+      {
+        h2: "Sözleşmede olması gerekenler",
+        p: ["Yazılı kapsam, iki tarafı da korur. Sözleşmede ya da teklif metninde şunların açıkça yer almasını isteyin:"],
+        list: [
+          "Aylık içerik adedi ve çekim sayısı",
+          "Hesapların, reklam hesabının ve üretilen içeriklerin işletmeye ait olduğu",
+          "Reklam bütçesinin doğrudan platforma ödeneceği ve yönetim ücretinden ayrı olduğu",
+          "Rapor tarihi ve içeriği",
+          "Sözleşme süresi, fesih bildirimi ve çalışma bitince erişimlerin devri",
+        ],
+      },
+      {
+        h2: "Uzak durulacak vaatler",
+        p: [
+          "Belirli bir sürede belirli bir takipçi sayısı garanti eden teklifler çoğu zaman satın alınmış ya da ilgisiz takipçiyle sonuçlanır; bu hesabın erişimini düşürür. Satış ya da ciro garantisi de gerçekçi değildir, çünkü ajans ürününüzü, fiyatınızı ve hizmet kalitenizi kontrol etmez.",
+          "Hesabı kendi adına açmak isteyen, şifreyi paylaşmayan ya da üretilen içeriklerin ham dosyalarını vermeyen ajansla çalışmayın. Çalışma bittiğinde elinizde hiçbir şey kalmaz.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Ajans mı, freelancer mı?", a: "Freelancer daha düşük bütçeyle çalışır ama çekim, kurgu, tasarım ve reklamı tek kişinin taşıması zordur. Düzenli çekim ve raporlama gerekiyorsa ekip yapısı olan bir ajans daha sürdürülebilir olur." },
+      { q: "Sosyal medya ajansı ile danışmanlık arasındaki fark nedir?", a: "Ajans işi sizin yerinize yürütür: plan, çekim, kurgu, paylaşım ve takip. Danışmanlıkta ise strateji ve yol haritası verilir, uygulamayı kendi ekibiniz yapar." },
+      { q: "Ne kadar sürede sonuç beklemeliyim?", a: "Düzenli paylaşımla etkileşimdeki değişim ilk bir iki ayda görülür. Kalıcı bir sonuç için en az üç aylık bir dönem değerlendirilmelidir; reklamla desteklenen hesaplarda mesaj ve talep daha erken gelir." },
+      { q: "Ajans değiştirirken nelere dikkat etmeliyim?", a: "Hesap şifrelerini, reklam hesabı yöneticiliğini ve içerik arşivini devralın; eski ajansın yetkisini kaldırın. Bunların hepsi baştan sizin adınıza açılmışsa geçiş birkaç dakikalık bir iştir." },
+    ],
+  },
+  {
+    slug: "web-sitesi-yaptirirken-nelere-dikkat-edilmeli",
+    title: "Web Sitesi Yaptırırken Nelere Dikkat Edilmeli? 12 Madde",
+    h1: "Web Sitesi Yaptırırken Nelere Dikkat Edilmeli?",
+    description: "Web sitesi yaptırmadan önce bilinmesi gerekenler: alan adı ve hosting kimin adına olmalı, teklifte neler yazmalı, hız ve SEO nasıl kontrol edilir? 12 maddelik kontrol listesi.",
+    date: "2026-11-25",
+    hub: "/web-tasarim",
+    sections: [
+      {
+        h2: "Kısa cevap",
+        p: [
+          "Web sitesi yaptırırken en sık yaşanan sorunlar tasarımla değil sahiplikle ilgilidir: alan adı başkasının adına kayıtlıdır, site dosyalarına erişim yoktur ya da küçük bir değişiklik için her seferinde ücret istenir. Bu yüzden ilk bakılacak şey, alan adının, hostingin ve içeriğin sizin adınıza olmasıdır. İkinci sırada sitenin telefonda hızlı açılması ve Google'ın okuyabileceği şekilde kurulması gelir.",
+        ],
+      },
+      {
+        h2: "Sahiplik: alan adı, hosting ve içerik",
+        p: [
+          "Alan adı işletmenizin internetteki tapusudur. Kayıt, sizin e-posta adresinizle ve sizin adınıza yapılmalıdır; yenileme tarihini siz de bilmelisiniz. Hosting hesabı ve sitenin yönetim paneli için de aynısı geçerlidir.",
+          "Site için yazılan metinler, çekilen fotoğraflar ve hazırlanan tasarım dosyaları teslim sonrası sizde kalmalıdır. Çalışmayı sonlandırdığınızda siteyi başka bir firmaya taşıyabilmeniz gerekir; bunu teklif aşamasında yazılı olarak teyit edin.",
+        ],
+      },
+      {
+        h2: "Teklifte neler yazmalı?",
+        p: ["İki teklifi karşılaştırabilmek için ikisinin de aynı kalemleri içermesi gerekir. Tek satırlık \"kurumsal web sitesi\" teklifi karşılaştırılamaz."],
+        list: [
+          "Sayfa sayısı ve sayfa listesi",
+          "Tasarımın hazır tema mı özel tasarım mı olduğu",
+          "Metin ve görsellerin kim tarafından hazırlanacağı",
+          "Kaç tur revizyon hakkı olduğu",
+          "Teslim tarihi ve bunun sizden beklenen içeriğe bağlı olup olmadığı",
+          "Alan adı, hosting ve SSL'in ilk yıl dahil olup olmadığı, sonraki yıl ücreti",
+          "Teslim sonrası destek ve bakım kapsamı",
+        ],
+      },
+      {
+        h2: "Hız ve mobil uyum nasıl kontrol edilir?",
+        p: [
+          "Firmanın daha önce yaptığı bir siteyi kendi telefonunuzda, mobil veriyle açın. Sayfa birkaç saniye içinde okunabilir hale geliyor mu? Yazıları okumak için yakınlaştırmanız gerekiyor mu? Butonlara rahatça basılabiliyor mu?",
+          "Daha teknik bir kontrol için Google'ın ücretsiz PageSpeed Insights aracına sitenin adresini yazabilirsiniz. Araç, Core Web Vitals ölçümlerini (LCP, INP ve CLS) mobil ve masaüstü için ayrı ayrı gösterir.",
+        ],
+      },
+      {
+        h2: "SEO altyapısı teslimde hazır olmalı",
+        p: ["SEO sonradan eklenen bir paket değildir; temeli site kurulurken atılır. Teslimde şunların yapılmış olmasını isteyin:"],
+        list: [
+          "Her sayfada özel başlık ve açıklama",
+          "Site haritası ve robots.txt",
+          "Search Console'a kayıt ve site haritasının gönderilmesi",
+          "Görsellerde açıklama metni (alt) ve uygun dosya boyutu",
+          "Eski bir site yenileniyorsa eski adreslerin yeni adreslere kalıcı yönlendirilmesi",
+        ],
+      },
+      {
+        h2: "12 maddelik kontrol listesi",
+        p: ["Sözleşmeyi imzalamadan önce son bir kez üzerinden geçin:"],
+        list: [
+          "Alan adı benim adıma kayıtlı",
+          "Hosting ve yönetim paneli erişimi bende",
+          "Site dosyaları ve içerik teslim sonrası bana ait",
+          "Sayfa listesi yazılı",
+          "Revizyon sayısı belli",
+          "Teslim tarihi belli",
+          "Site telefonda sorunsuz çalışıyor",
+          "SSL sertifikası kurulu (adres https ile başlıyor)",
+          "Her sayfanın başlığı ve açıklaması ayrı",
+          "Search Console kurulmuş",
+          "İletişim formu ve WhatsApp butonu test edilmiş",
+          "Yıllık yenileme ve bakım ücreti yazılı",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Hazır site kurucuları yeterli olur mu?", a: "Birkaç sayfalık basit bir tanıtım sitesi için yeterli olabilir. Özel bir akış, başka yazılımlarla entegrasyon ya da güçlü bir arama motoru görünürlüğü hedefleniyorsa sınırları çabuk ortaya çıkar." },
+      { q: "Web sitesi kaç günde hazır olur?", a: "Süre sayfa sayısına ve içeriğin ne kadar hazır olduğuna bağlıdır. Gecikmelerin en sık nedeni tasarım ya da kodlama değil, metin ve görsellerin zamanında gelmemesidir." },
+      { q: "SSL sertifikası şart mı?", a: "Evet. SSL olmayan sitelerde tarayıcılar \"güvenli değil\" uyarısı gösterir; ziyaretçi form doldurmaktan çekinir. Güncel bir sitede https standart olmalıdır." },
+      { q: "Site yayına alındıktan sonra ne yapmalıyım?", a: "Search Console'dan sitenin dizine eklendiğini kontrol edin, Google işletme profilinize site adresini ekleyin ve içeriği güncel tutun. Ziyaretçi getirmek için arama motoru çalışması, sosyal medya ve reklam ayrıca planlanır." },
+    ],
+  },
 ];

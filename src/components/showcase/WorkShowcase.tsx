@@ -110,7 +110,7 @@ function ProfileShowcase() {
                 src={profileSrc(p.slug)}
                 width={p.width}
                 height={PROFILE_HEIGHT}
-                alt={i === active ? `${p.sector} sektörü için örnek Instagram profil tasarımı` : ""}
+                alt={`${p.sector} sektörü için örnek Instagram profil tasarımı`}
                 aria-hidden={i !== active}
                 loading={i === 0 ? "eager" : "lazy"}
                 decoding="async"

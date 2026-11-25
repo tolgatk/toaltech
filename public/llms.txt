@@ -14,14 +14,19 @@
 - [SEO ve Yapay Zeka Optimizasyonu](https://toaltech.com/seo-hizmeti): Teknik SEO, yerel SEO ve yapay zeka aramalarına uygun içerik.
 - [İstanbul Reklam Danışmanlığı](https://toaltech.com/reklam-danismanligi): Meta (Instagram, Facebook) ve Google Ads yönetimi.
 - [İstanbul Ürün Çekimi](https://toaltech.com/urun-cekimi): E-ticaret, katalog ve sosyal medya için ürün fotoğrafı ve videosu.
-- [Cafe Sosyal Medya Danışmanlığı](https://toaltech.com/cafe-sosyal-medya-danismanligi)
-- [Restoran Sosyal Medya Danışmanlığı](https://toaltech.com/restoran-sosyal-medya-danismanligi)
+- [İstanbul Reklam Ajansı](https://toaltech.com/reklam-ajansi): Meta ve Google reklamları, reklam içeriği üretimi ve raporlama tek ekipte.
+- [Reklam Filmi Çekimi](https://toaltech.com/reklam-filmi-cekimi): Tanıtım filmi, ürün ve marka videosu, fuar standı çekimi.
+- [Cafe Sosyal Medya Danışmanlığı](https://toaltech.com/cafe-sosyal-medya-danismanligi): Kafeler için içerik planı, çekim ve yerel reklam.
+- [Restoran Sosyal Medya Danışmanlığı](https://toaltech.com/restoran-sosyal-medya-danismanligi): Restoranlar için yemek çekimi, içerik takvimi ve rezervasyona yönlendirme.
 
 Her hizmetin İstanbul'un 39 ilçesi için ayrı sayfası vardır; adres yapısı https://toaltech.com/{hizmet}/{ilce} şeklindedir (örnek: https://toaltech.com/drone-cekimi/kadikoy).
 
 ## Rehberler
 
 - [Drone Çekimi Fiyatları 2026](https://toaltech.com/blog/drone-cekimi-fiyatlari-2026)
+- [Emlak İçin Drone Çekimi](https://toaltech.com/blog/emlak-icin-drone-cekimi): Çekilecek 7 plan, uygun saat ve teslim formatları.
+- [Sosyal Medya Ajansı Nasıl Seçilir?](https://toaltech.com/blog/sosyal-medya-ajansi-nasil-secilir): Ajansa sorulacak 10 soru ve sözleşmede olması gerekenler.
+- [Web Sitesi Yaptırırken Nelere Dikkat Edilmeli?](https://toaltech.com/blog/web-sitesi-yaptirirken-nelere-dikkat-edilmeli): Sahiplik, teklif, hız ve SEO için 12 maddelik kontrol listesi.
 - [Drone Çekimi İzni: 2026 Kuralları](https://toaltech.com/blog/drone-cekimi-izni-nasil-alinir): P0, P1, P2 lisansları, M0-M3 sınıfları, yeşil ve kırmızı bölgeler.
 - [Yazılım Danışmanlığı Nedir?](https://toaltech.com/blog/yazilim-danismanligi-nedir)
 - [Sosyal Medya Danışmanlığı Nedir?](https://toaltech.com/blog/sosyal-medya-danismanligi-nedir)

@@ -183,7 +183,7 @@ export const localServices: LocalService[] = [
     venueNote: "{ilce_deki} fuar katılımınız için drone ve FPV çekimi planlıyoruz. Salon içinde uçuş fuar organizatörünün iznine bağlıdır ve ziyaretçi yokken yapılır; dış alan çekimi için noktanın güncel uçuş durumuna önceden bakıyor, uygun değilse yerden çekimle aynı etkiyi verecek bir plan öneriyoruz.",
     metaDescription: "İstanbul drone çekimi: emlak, inşaat/şantiye, tesis ve etkinlik için 4K havadan video ve fotoğraf. Lokasyona göre uçuş uygunluğu ön kontrolü, kurgu dahil teslim.",
     fitSectors: ["emlak", "konut", "inşaat", "sanayi", "OSB", "tersane", "marina", "plaj", "sahil", "turizm", "otel", "düğün", "tarım", "çiftlik", "havalimanı", "liman", "villa", "fuar", "tema"],
-    localNote: "{ilce} drone çekimi öncesinde lokasyonun uçuşa uygun olup olmadığına birlikte bakıyoruz; havalimanı, askeri bölge ve Boğaz hattı gibi kısıtlı alanlar için alternatif çekim planı öneriyoruz.",
+    localNote: "{ilce} drone çekimi öncesinde lokasyonun uçuşa uygun olup olmadığına birlikte bakıyoruz; havalimanı çevresi ve askeri bölge gibi kısıtlı alanlar için alternatif çekim planı öneriyoruz.",
     name: "Drone Çekimi",
     keyword: "drone çekimi",
     intro: "İşletme, tesis, inşaat, emlak ve etkinlikleriniz için havadan profesyonel drone fotoğraf ve video çekimi yapıyoruz. Tanıtım videoları ve sosyal medya için etkileyici görüntüler.",

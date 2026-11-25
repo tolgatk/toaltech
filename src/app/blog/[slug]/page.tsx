@@ -7,7 +7,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import ContactBanner from "@/components/ContactBanner";
 import { WhatsAppIcon } from "@/components/Icons";
-import { posts, getPost } from "@/lib/posts";
+import { posts, getPost, relatedPosts } from "@/lib/posts";
 import { localServices } from "@/lib/localServices";
 import { articleGraph } from "@/lib/schema";
 import { abs } from "@/lib/seo";
@@ -38,8 +38,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const p = getPost(slug);
   if (!p) notFound();
   const hub = localServices.find((s) => `/${s.slug}` === p.hub);
-  // Aynı hizmete bağlı yazılar önce
-  const related = posts.filter((x) => x.slug !== p.slug).sort((a, b) => Number(b.hub === p.hub) - Number(a.hub === p.hub)).slice(0, 5);
+  // Yalnızca aynı konudaki yazılar; aynı hizmete bağlı olanlar önce
+  const related = relatedPosts(p);
 
   return (
     <>
@@ -86,6 +86,26 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                   ))}
                 </ul>
               )}
+              {/* Gövde içi bağlantılar: ilgili hizmet sayfası ve aynı konudaki rehberler */}
+              {i === 0 && hub && (
+                <p className="mt-5 text-[17px] leading-relaxed text-slate-700">
+                  Hizmetin kapsamını ve çalışma sürecini{" "}
+                  <Link href={p.hub} className="font-semibold text-brand-600 underline underline-offset-2 hover:text-brand-500">İstanbul {hub.name}</Link>{" "}
+                  sayfamızda anlattık.
+                  {related.length > 0 && (
+                    <>
+                      {" "}Bu konudaki diğer rehberler:{" "}
+                      {related.slice(0, 2).map((r, k) => (
+                        <span key={r.slug}>
+                          {k > 0 && ", "}
+                          <Link href={`/blog/${r.slug}`} className="font-semibold text-brand-600 underline underline-offset-2 hover:text-brand-500">{r.h1}</Link>
+                        </span>
+                      ))}
+                      .
+                    </>
+                  )}
+                </p>
+              )}
             </section>
           ))}
 
@@ -121,7 +141,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </article>
 
         <aside className="lg:sticky lg:top-28 lg:self-start">
-          <p className="font-bold text-navy">Diğer rehberler</p>
+          <p className="font-bold text-navy">İlgili rehberler</p>
           <ul className="mt-4 space-y-3">
             {related.map((r) => (
               <li key={r.slug}>

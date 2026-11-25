@@ -1,14 +1,23 @@
-import type { District } from "./districts";
+import { BOSPHORUS, type District } from "./districts";
 import type { LocalService } from "./localServices";
 import type { ServiceContent } from "./serviceContent";
 import { de, deki, nin } from "./tr";
 
 const norm = (s: string) => s.toLocaleLowerCase("tr");
 
-/** İlçe sektörleri ile hizmetin uygun olduğu sektörlerin kesişimi */
+/** İlçe sektörlerinden hizmete gerçekten uyanlar (uyan yoksa boş döner) */
+export function fittingSectors(s: LocalService, d: District) {
+  return d.sectors.filter((sec) => s.fitSectors.some((f) => norm(sec).includes(norm(f)) || norm(f).includes(norm(sec))));
+}
+
+/**
+ * İlçe sayfasında gösterilecek sektörler: ilçeyle hizmetin kesişimi.
+ * Kesişim yoksa ilçenin ilgisiz sektörleri değil, hizmetin en çok kullanıldığı alanlar gösterilir
+ * (ör. drone çekimi sayfasında "kafe" yerine "emlak, konut, inşaat").
+ */
 export function matchedSectors(s: LocalService, d: District) {
-  const hits = d.sectors.filter((sec) => s.fitSectors.some((f) => norm(sec).includes(norm(f)) || norm(f).includes(norm(sec))));
-  return hits.length ? hits : d.sectors.slice(0, 3);
+  const hits = fittingSectors(s, d);
+  return hits.length ? hits : s.fitSectors.slice(0, 3);
 }
 
 export function localNote(s: LocalService, d: District) {
@@ -26,8 +35,8 @@ export function localFaq(s: LocalService, d: District) {
       a: `Evet. ${d.name} (${d.neighborhoods.slice(0, 3).join(", ")} dahil) ve İstanbul ${d.side} Yakası genelinde işletmenize gelerek toplantı ve çekim yapabiliyoruz; süreç WhatsApp ve online araçlarla devam eder.`,
     },
     {
-      q: `${de(d.name)} hangi sektörlerle çalışıyorsunuz?`,
-      a: `${de(d.name)} ağırlıklı olarak ${list} alanındaki işletmelerle çalışıyoruz; ${s.keyword} ihtiyacı olan her ölçekten işletmeye teklif veriyoruz.`,
+      q: `${de(d.name)} hangi işletmeler için uygun?`,
+      a: `${s.name} hizmetimiz ${de(d.name)} özellikle ${list} alanındaki işletmelerin ihtiyacına uyuyor; bunların dışında ${s.keyword} ihtiyacı olan her ölçekten işletmeye teklif veriyoruz.`,
     },
   ];
   if (s.slug === "drone-cekimi") {
@@ -36,7 +45,9 @@ export function localFaq(s: LocalService, d: District) {
       q: `${de(d.name)} drone uçuşu serbest mi?`,
       a: risky
         ? `${d.name}, havalimanı/askeri tesis yakınlığı nedeniyle kısıtlı uçuş bölgeleri içerebilir. Çekim noktasını paylaşırsanız uygunluğa önceden bakıp planı ona göre yapıyoruz.`
-        : `${nin(d.name)} birçok noktasında çekim planlanabilir; Boğaz hattı, kamu binaları ve kalabalık alanlar gibi yerlerde izin gerekebilir. Lokasyona çekimden önce birlikte bakıyoruz.`,
+        : BOSPHORUS.has(d.slug)
+        ? `${nin(d.name)} birçok noktasında çekim planlanabilir; Boğaz hattı, kamu binaları ve kalabalık alanlar gibi yerlerde izin gerekebilir. Lokasyona çekimden önce birlikte bakıyoruz.`
+        : `${nin(d.name)} birçok noktasında çekim planlanabilir; kamu binaları, askeri alanlar ve kalabalık alanlar gibi yerlerde izin gerekebilir. Lokasyona çekimden önce birlikte bakıyoruz.`,
     });
   }
   return faqs;

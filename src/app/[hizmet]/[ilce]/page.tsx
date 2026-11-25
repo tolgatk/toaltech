@@ -12,8 +12,8 @@ import ServiceHero from "@/components/service/ServiceHero";
 import { FaqSection, PriceFactors, RelatedPosts, ScopeAndProcess, UseCases } from "@/components/service/ServiceSections";
 import { localServices, getLocalService, hasDistrictPage } from "@/lib/localServices";
 import { getServiceContent, serviceIcons } from "@/lib/serviceContent";
-import { places, getPlace } from "@/lib/districts";
-import { localFaq, localNote, localUseCases, matchedSectors } from "@/lib/localContent";
+import { places, getPlace, nearbyDistricts } from "@/lib/districts";
+import { fittingSectors, localFaq, localNote, localUseCases, matchedSectors } from "@/lib/localContent";
 import { droneReels } from "@/lib/portfolio";
 import { de, deki, nin } from "@/lib/tr";
 import { reelVideoNodes, serviceDistrictGraph } from "@/lib/schema";
@@ -35,8 +35,10 @@ const describe = (s: NonNullable<ReturnType<typeof getLocalService>>, d: NonNull
     return s.slug === "drone-cekimi"
       ? `${d.name} ${s.keyword}: ${d.fullName} katılımcıları için salon içi FPV ve dış alan havadan çekim. Uçuş uygunluğuna önceden bakıyoruz. WhatsApp: ${site.phoneDisplay}.`
       : `${d.name} ${s.keyword}: ${d.fullName} katılımcıları için fuar standı tanıtımı, ürün lansmanı ve röportaj çekimi. Fuar günlerinde standınızda. WhatsApp: ${site.phoneDisplay}.`;
-  const secs = matchedSectors(s, d).slice(0, 2).join(" ve ");
-  return `${d.name} ${s.keyword}: ${d.neighborhoods.slice(0, 2).join(", ")} dahil tüm ${de(d.name)} ${secs} işletmelerine yerinde hizmet. WhatsApp: ${site.phoneDisplay}.`;
+  // İlçenin sektörleri hizmete uymuyorsa (ör. drone çekimi için "kafe") açıklamada sektör anılmaz
+  const secs = fittingSectors(s, d).slice(0, 2).join(" ve ");
+  const who = secs ? `${secs} işletmelerine` : "işletmelere";
+  return `${d.name} ${s.keyword}: ${d.neighborhoods.slice(0, 2).join(", ")} dahil tüm ${de(d.name)} ${who} yerinde hizmet. WhatsApp: ${site.phoneDisplay}.`;
 };
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
@@ -66,10 +68,13 @@ export default async function Page({ params }: { params: Params }) {
   const faqs = [...localFaq(s, d), ...(c?.faq.slice(0, 4) ?? []), ...s.faq.slice(0, 2)].filter((f, i, all) => all.findIndex((x) => x.q === f.q) === i);
   // Yalnızca birkaç ilçede sayfası olan hizmetlerde yaka ayrımı yapılmaz
   const venue = d.kind === "venue";
-  const nearby = places
-    .filter((x) => x.slug !== d.slug && hasDistrictPage(s, x.slug) && (s.districts || venue || x.side === d.side))
-    .sort((a, b) => a.tier - b.tier)
-    .slice(0, 10);
+  // Birkaç ilçede sayfası olan hizmetlerde ve fuar alanlarında tümü; diğerlerinde gerçek sınır komşuları
+  const nearby =
+    s.districts || venue
+      ? places.filter((x) => x.slug !== d.slug && hasDistrictPage(s, x.slug)).sort((a, b) => a.tier - b.tier).slice(0, 10)
+      : nearbyDistricts(d.slug, (x) => hasDistrictPage(s, x));
+  const nearbyTitle = venue ? `İlçelerde ${s.name}` : s.districts ? `Diğer ilçelerde ${s.name}` : `Yakın ilçelerde ${s.name}`;
+  const localFit = fittingSectors(s, d).length > 0;
   const others = localServices.filter((o) => o.slug !== s.slug && hasDistrictPage(o, d.slug)).slice(0, 6);
 
   const graph = serviceDistrictGraph(s, d, faqs, describe(s, d));
@@ -98,10 +103,13 @@ export default async function Page({ params }: { params: Params }) {
             <h2 id="ilce-baslik" className="mt-2 text-3xl font-extrabold text-navy sm:text-4xl">{de(d.name)} {s.keyword} neden önemli?</h2>
             <p className="mt-5 text-[17px] leading-relaxed text-slate-700">{d.character}</p>
             <p className="mt-4 text-[17px] leading-relaxed text-slate-700">
-              Bu yapı içinde {secs.slice(0, 3).join(", ")} gibi alanlardaki işletmeler için {s.keyword} doğrudan müşteri kazanımına dönüşüyor. {s.intro}
+              {localFit
+                ? `Bu yapı içinde ${secs.slice(0, 3).join(", ")} gibi alanlardaki işletmeler için ${s.keyword} doğrudan müşteri kazanımına dönüşüyor.`
+                : `${de(d.name)} ${s.keyword} en çok ${secs.slice(0, 3).join(", ")} gibi alanlardaki işler için isteniyor.`}{" "}
+              {s.intro}
             </p>
 
-            <h3 className="mt-10 text-xl font-bold text-navy">{de(d.name)} kimlerle çalışıyoruz?</h3>
+            <h3 className="mt-10 text-xl font-bold text-navy">{de(d.name)} hangi işletmeler için uygun?</h3>
             <ul className="mt-4 flex flex-wrap gap-2">
               {secs.map((x) => (
                 <li key={x} className="rounded-full bg-brand-50 px-4 py-2 text-sm font-medium capitalize text-brand-600">{x}</li>
@@ -157,7 +165,7 @@ export default async function Page({ params }: { params: Params }) {
       <section aria-label="İlgili sayfalar" className="py-14">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-2">
           <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
-            <h2 className="text-xl font-extrabold text-navy">{venue ? `İlçelerde ${s.name}` : `Yakın ilçelerde ${s.name}`}</h2>
+            <h2 className="text-xl font-extrabold text-navy">{nearbyTitle}</h2>
             <ul className="mt-4 flex flex-wrap gap-2">
               {nearby.map((n) => (
                 <li key={n.slug}>
