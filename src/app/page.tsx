@@ -10,6 +10,7 @@ import { HomeFaq, HomeGuides, HomeServices, HomeWhy, homeFaqs } from "@/componen
 import ContactBanner from "@/components/ContactBanner";
 import PhoneStack from "@/components/showcase/PhoneStack";
 import WorkShowcase from "@/components/showcase/WorkShowcase";
+import ReviewSlider from "@/components/ReviewSlider";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -72,6 +73,7 @@ export default function Home() {
     <WorkShowcase />
     <HomeServices />
     <HomeWhy />
+    <ReviewSlider />
     <HomeFaq />
     <HomeGuides />
     <ContactBanner />
