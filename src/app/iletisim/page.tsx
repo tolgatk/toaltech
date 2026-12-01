@@ -3,11 +3,12 @@ import { Phone, Mail, Clock } from "lucide-react";
 import { Container, PageHero } from "@/components/ui";
 import { InstagramIcon, WhatsAppIcon } from "@/components/Icons";
 import ContactForm from "./ContactForm";
+import OfficeCard from "@/components/OfficeCard";
 import { site } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { contactGraph } from "@/lib/schema";
 
-export const metadata: Metadata = { title: "İletişim: WhatsApp, Telefon, Teklif Formu", description: "ToalTech ile hemen iletişime geçin: WhatsApp 0535 515 22 37, telefon veya teklif formu. İstanbul genelinde yerinde görüşme, ücretsiz ilk analiz.", alternates: { canonical: "/iletisim" } };
+export const metadata: Metadata = { title: "İletişim: WhatsApp, Telefon, Teklif Formu", description: "ToalTech iletişim: WhatsApp 0535 515 22 37, telefon veya teklif formu. Ofis: Cumhuriyet Mah., Çamlık Cad., Beylikdüzü / İstanbul. Ücretsiz ilk analiz.", alternates: { canonical: "/iletisim" } };
 
 export default function Page() {
   const cards = [
@@ -52,6 +53,9 @@ export default function Page() {
           <p className="mt-1 text-sm text-slate-600">Formu doldurun, en kısa sürede size dönüş yapalım.</p>
           <ContactForm />
         </div>
+      </Container>
+      <Container className="pb-4">
+        <OfficeCard title="Ofisimiz: Beylikdüzü, İstanbul" />
       </Container>
     </>
   );

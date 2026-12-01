@@ -14,6 +14,8 @@ type Props = {
   d?: District;
   /** Giriş paragrafı (verilmezse hizmetin genel tanıtımı) */
   lead?: string;
+  /** Verilirse "{ilçe} {hizmet}" yerine bu başlık kullanılır */
+  h1?: string;
 };
 
 const waBtn =
@@ -192,14 +194,14 @@ function SoftwareHero({ s, c, d, lead }: Props) {
 
 /* ---------------- Varsayılan ---------------- */
 
-function DefaultHero({ s, c, d, lead }: Props) {
+function DefaultHero({ s, c, d, lead, h1 }: Props) {
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-brand-50 to-white">
       <div aria-hidden className="bg-dots pointer-events-none absolute inset-y-0 right-0 w-1/3 opacity-40" />
       <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16">
         <Breadcrumbs items={crumbs(s, d)} />
         <p className="mt-6 text-sm font-semibold uppercase tracking-[0.2em] text-brand-500">{eyebrowText(c, d)}</p>
-        <h1 className="mt-2 text-4xl font-extrabold text-navy sm:text-5xl">{heading(s, d)}</h1>
+        <h1 className="mt-2 text-4xl font-extrabold text-navy sm:text-5xl">{h1 ?? heading(s, d)}</h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">{lead ?? s.intro}</p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className={waBtn}>

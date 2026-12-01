@@ -23,7 +23,16 @@ export const organizationNode = {
   slogan: site.tagline,
   telephone: site.phoneTel,
   email: site.email,
-  address: { "@type": "PostalAddress", addressLocality: "İstanbul", addressCountry: "TR" },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.address.street,
+    postalCode: site.address.postalCode,
+    addressLocality: site.address.district,
+    addressRegion: site.address.city,
+    addressCountry: "TR",
+  },
+  geo: { "@type": "GeoCoordinates", latitude: site.address.lat, longitude: site.address.lng },
+  hasMap: site.address.mapsUrl,
   areaServed: istanbulAreaServed,
   priceRange: "₺₺",
   currenciesAccepted: "TRY",
@@ -49,6 +58,8 @@ export const organizationRef = {
   telephone: site.phoneTel,
   email: site.email,
   address: organizationNode.address,
+  geo: organizationNode.geo,
+  hasMap: organizationNode.hasMap,
   sameAs: organizationNode.sameAs,
 };
 
@@ -121,17 +132,18 @@ export const serviceHubGraph = (s: S, faqs: Faq[] = []) => ({
   ],
 });
 
-export const serviceDistrictGraph = (s: S, d: D, faqs: Faq[] = [], description?: string) => {
+export const serviceDistrictGraph = (s: S, d: D, faqs: Faq[] = [], description?: string, name?: string) => {
   const path = `/${s.slug}/${d.slug}`;
+  const label = name ?? `${d.name} ${s.name}`;
   return {
     "@context": CTX,
     "@graph": [
       organizationRef,
-      webPage(path, `${d.name} ${s.name}`, description ?? s.intro),
+      webPage(path, label, description ?? s.intro),
       {
         "@type": "Service",
         "@id": `${abs(path)}#service`,
-        name: `${d.name} ${s.name}`,
+        name: label,
         serviceType: s.name,
         description: description ?? s.intro,
         url: abs(path),

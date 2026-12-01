@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Phone, Mail } from "lucide-react";
+import { Phone, Mail, MapPin } from "lucide-react";
 import Logo from "./Logo";
 import { InstagramIcon, WhatsAppIcon } from "./Icons";
 import { nav, site } from "@/lib/site";
@@ -61,11 +61,21 @@ export default function Footer() {
                 <Mail className="h-4 w-4" /> {site.email}
               </a>
             </li>
+            <li>
+              <a href={site.address.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2 hover:text-brand-500">
+                <MapPin aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
+                <address className="not-italic">
+                  {site.address.street}
+                  <br />
+                  {site.address.postalCode} {site.address.district} / {site.address.city}
+                </address>
+              </a>
+            </li>
           </ul>
         </div>
       </div>
       <div className="border-t border-slate-200 py-5 text-center text-xs text-slate-600">
-        © {new Date().getFullYear()} {site.name}. Tüm hakları saklıdır. · <Link href="/kvkk-aydinlatma-metni" className="hover:text-brand-500">KVKK Aydınlatma Metni</Link> · <Link href="/blog" className="hover:text-brand-500">Blog</Link>
+        © {new Date().getFullYear()} {site.name}. Tüm hakları saklıdır. · <Link href="/kvkk-aydinlatma-metni" className="hover:text-brand-500">KVKK Aydınlatma Metni</Link> · <Link href="/blog" className="hover:text-brand-500">Blog</Link> · <Link href="/web-tasarim/beylikduzu" className="hover:text-brand-500">Beylikdüzü Web Tasarım Ajansı</Link> · <Link href="/reklam-ajansi/beylikduzu" className="hover:text-brand-500">Beylikdüzü Reklam Ajansı</Link>
       </div>
     </footer>
   );

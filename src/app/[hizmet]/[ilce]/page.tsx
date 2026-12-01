@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, MapPin } from "lucide-react";
+import OfficeCard from "@/components/OfficeCard";
+import ReviewSlider from "@/components/ReviewSlider";
 import { ButtonLink } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import ContactBanner from "@/components/ContactBanner";
@@ -14,6 +16,7 @@ import { localServices, getLocalService, hasDistrictPage } from "@/lib/localServ
 import { getServiceContent, serviceIcons } from "@/lib/serviceContent";
 import { places, getPlace, nearbyDistricts } from "@/lib/districts";
 import { fittingSectors, localFaq, localNote, localUseCases, matchedSectors } from "@/lib/localContent";
+import { getDistrictExtra } from "@/lib/districtExtras";
 import { droneReels } from "@/lib/portfolio";
 import { de, deki, nin } from "@/lib/tr";
 import { reelVideoNodes, serviceDistrictGraph } from "@/lib/schema";
@@ -48,8 +51,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!s || !d) return {};
   // Hizmetin başlığındaki açıklayıcı kısım ("4K Havadan Video ve Fotoğraf") ilçe başlığına da eklenir
   const tail = getServiceContent(s.slug)?.title.split(": ")[1];
-  const title = tail ? `${d.name} ${s.name}: ${tail}` : `${d.name} ${s.name}`;
-  const description = describe(s, d);
+  const x = getDistrictExtra(s.slug, d.slug);
+  const title = x?.title ?? (tail ? `${d.name} ${s.name}: ${tail}` : `${d.name} ${s.name}`);
+  const description = x?.description ?? describe(s, d);
   const url = abs(`/${s.slug}/${d.slug}`);
   return { title, description, alternates: { canonical: url }, openGraph: { title: `${title} | ToalTech`, description, url, type: "website" } };
 }
@@ -65,7 +69,8 @@ export default async function Page({ params }: { params: Params }) {
   const reelsStrip = SHOWS_REELS.has(s.slug);
   const secs = matchedSectors(s, d);
   // İlçeye özel sorular önce, ardından hizmetin genel soruları
-  const faqs = [...localFaq(s, d), ...(c?.faq.slice(0, 4) ?? []), ...s.faq.slice(0, 2)].filter((f, i, all) => all.findIndex((x) => x.q === f.q) === i);
+  const x = getDistrictExtra(s.slug, d.slug);
+  const faqs = [...(x?.faq ?? []), ...localFaq(s, d), ...(c?.faq.slice(0, 4) ?? []), ...s.faq.slice(0, 2)].filter((f, i, all) => all.findIndex((x) => x.q === f.q) === i);
   // Yalnızca birkaç ilçede sayfası olan hizmetlerde yaka ayrımı yapılmaz
   const venue = d.kind === "venue";
   // Birkaç ilçede sayfası olan hizmetlerde ve fuar alanlarında tümü; diğerlerinde gerçek sınır komşuları
@@ -77,13 +82,13 @@ export default async function Page({ params }: { params: Params }) {
   const localFit = fittingSectors(s, d).length > 0;
   const others = localServices.filter((o) => o.slug !== s.slug && hasDistrictPage(o, d.slug)).slice(0, 6);
 
-  const graph = serviceDistrictGraph(s, d, faqs, describe(s, d));
+  const graph = serviceDistrictGraph(s, d, faqs, x?.description ?? describe(s, d), x?.h1);
   const videos = drone ? reelVideoNodes(undefined, droneReels) : [];
 
   return (
     <>
       <JsonLd data={{ ...graph, "@graph": [...graph["@graph"], ...videos] }} />
-      <ServiceHero s={s} c={c} d={d} lead={localNote(s, d)} />
+      <ServiceHero s={s} c={c} d={d} lead={localNote(s, d)} h1={x?.h1} />
 
       {drone && (
         <DroneShowcase desc={`İstanbul'daki müşterilerimiz için yaptığımız drone çekimlerinden kesitler. ${deki(d.name)} mekânınız, projeniz veya tesisiniz için de aynı ekip uçuyor.`} />
@@ -145,6 +150,36 @@ export default async function Page({ params }: { params: Params }) {
           </aside>
         </div>
       </section>
+
+      {/* Elle yazılmış ilçe içeriği: solda anlatım, sağda ofis ve harita */}
+      {x && (
+        <section aria-label={x.eyebrow} className="border-t border-slate-200 bg-slate-50 py-14 sm:py-20">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
+            <div className="max-w-3xl space-y-12">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-500">{x.eyebrow}</p>
+              {x.sections.map((sec) => (
+                <article key={sec.h2}>
+                  <h2 className="text-2xl font-extrabold text-navy sm:text-3xl">{sec.h2}</h2>
+                  {sec.p.map((t, i) => (
+                    <p key={i} className="mt-4 text-[17px] leading-relaxed text-slate-700">{t}</p>
+                  ))}
+                  {sec.list && (
+                    <ul className="mt-5 space-y-2.5">
+                      {sec.list.map((l) => (
+                        <li key={l} className="flex items-start gap-3 text-slate-700">
+                          <Check aria-hidden className="mt-1 h-4 w-4 shrink-0 text-brand-500" /> <span>{l}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </article>
+              ))}
+            </div>
+            <OfficeCard className="self-start lg:sticky lg:top-28" />
+          </div>
+        </section>
+      )}
+      {x && <ReviewSlider />}
 
       {c && (
         <UseCases
