@@ -85,35 +85,38 @@ function DroneHero({ s, c, d, lead }: Props) {
       <div aria-hidden className="pointer-events-none absolute -right-32 bottom-0 h-[26rem] w-[26rem] rounded-full bg-cyan-400/15 blur-3xl" />
       <div aria-hidden className="hero-grid pointer-events-none absolute inset-0" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:py-20">
-        <div>
-          <Breadcrumbs dark items={crumbs(s, d)} />
-          <p className="mt-6 text-sm font-semibold uppercase tracking-[0.2em] text-cyan-300">{eyebrowText(c, d)}</p>
-          <h1 className="mt-3 text-4xl font-extrabold leading-[1.08] sm:text-5xl xl:text-6xl">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-4 pb-12 pt-5 sm:gap-8 sm:px-6 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:py-20">
+        {/* Telefonda sıra: videolar, başlık, düğmeler, metin. İlk ekranda düğmeler görünmeli. */}
+        <div className="flex flex-col lg:block">
+          <div className="order-5 mt-8 lg:mt-0">
+            <Breadcrumbs dark items={crumbs(s, d)} />
+          </div>
+          <p className="order-1 text-xs font-semibold uppercase tracking-[0.14em] text-cyan-300 sm:text-sm sm:tracking-[0.2em] lg:mt-6">{eyebrowText(c, d)}</p>
+          <h1 className="order-2 mt-2 text-3xl font-extrabold leading-[1.08] sm:mt-3 sm:text-5xl xl:text-6xl">
             {heading(s, d)}
-            <span className="mt-2 block text-2xl font-bold text-blue-200 sm:text-3xl">Emlak, tesis ve mekânlar için 4K havadan çekim</span>
+            <span className="mt-1.5 block text-lg font-bold leading-snug text-blue-200 sm:mt-2 sm:text-3xl">Emlak, tesis ve mekânlar için 4K havadan çekim</span>
           </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-blue-100/85">{lead ?? s.intro}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className={waBtn}>
+          <p className="order-4 mt-6 max-w-xl text-lg leading-relaxed text-blue-100/85 lg:mt-5">{lead ?? s.intro}</p>
+          <div className="order-3 mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:mt-8">
+            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className={`${waBtn} justify-center`}>
               <WhatsAppIcon className="h-5 w-5" /> WhatsApp&apos;tan Teklif Al
             </a>
             {d ? (
               <PhoneLink dark />
             ) : (
-              <a href="#drone-isler" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/20 px-5 py-3.5 font-semibold text-white transition-colors duration-200 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              <a href="#drone-isler" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/20 px-5 py-3.5 font-semibold text-white transition-colors duration-200 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                 <Play aria-hidden className="h-4 w-4 fill-current" /> Çekimleri İzleyin <ArrowDown aria-hidden className="h-4 w-4" />
               </a>
             )}
           </div>
-          {c && <Highlights dark items={c.highlights} />}
+          <div className="order-6">{c && <Highlights dark items={c.highlights} />}</div>
         </div>
 
-        {/* Videolar sabit durur: çekimin kendi hareketi yeterli */}
-        <div className="relative mx-auto grid w-full max-w-md grid-cols-3 items-center gap-3 pb-10 sm:gap-4 lg:max-w-none">
-          <Viewfinder slug="drone-gunbatimi" label="Gün batımı" className="translate-y-6" />
-          <Viewfinder slug="drone-gece" label="Gece" className="-translate-y-2" />
-          <Viewfinder slug="drone-gunduz" label="Gündüz" className="translate-y-10" />
+        {/* Videolar sabit durur: çekimin kendi hareketi yeterli. Telefonda başlığın üstünde görünür. */}
+        <div className="relative order-first mx-auto grid w-full max-w-[19rem] grid-cols-3 items-center gap-3 pb-5 sm:max-w-md sm:gap-4 sm:pb-10 lg:order-none lg:max-w-none">
+          <Viewfinder slug="drone-gunbatimi" label="Gün batımı" className="translate-y-3 sm:translate-y-6" />
+          <Viewfinder slug="drone-gece" label="Gece" className="-translate-y-1 sm:-translate-y-2" />
+          <Viewfinder slug="drone-gunduz" label="Gündüz" className="translate-y-5 sm:translate-y-10" />
         </div>
       </div>
     </section>
