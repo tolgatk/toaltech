@@ -8,6 +8,7 @@ import ContactPopup from "@/components/ContactPopup";
 import SocialServiceShowcase from "@/components/showcase/SocialServiceShowcase";
 import DroneShowcase from "@/components/showcase/DroneShowcase";
 import ServiceHero from "@/components/service/ServiceHero";
+import DroneQuickQuote from "@/components/service/DroneQuickQuote";
 import { AnswerBox, FaqSection, Longform, PriceFactors, RelatedPosts, ScopeAndProcess, UseCases } from "@/components/service/ServiceSections";
 import ReelsMarquee from "@/components/showcase/ReelsMarquee";
 import { localServices, getLocalService, hasDistrictPage } from "@/lib/localServices";
@@ -74,6 +75,7 @@ export default async function Page({ params }: { params: Promise<{ hizmet: strin
       ) : (
         <>
           <ServiceHero s={s} c={c} />
+          {drone && <DroneQuickQuote />}
           {c && <AnswerBox s={s} c={c} />}
           {drone && <DroneShowcase />}
           {REELS_STRIP.has(s.slug) && (
