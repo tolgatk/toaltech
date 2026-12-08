@@ -6,6 +6,7 @@ import ConditionalFooter from "@/components/ConditionalFooter";
 import ConditionalFloatingButtons from "@/components/ConditionalFloatingButtons";
 import MainShell from "@/components/MainShell";
 import GoogleAdsTag from "@/components/GoogleAdsTag";
+import SiteOlay from "@/components/SiteOlay";
 import { SITE_URL } from "@/lib/seo";
 
 const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap" });
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ConditionalFooter />
         <ConditionalFloatingButtons />
         <GoogleAdsTag />
+        <SiteOlay />
       </body>
     </html>
   );
