@@ -3,7 +3,7 @@ import { WhatsAppIcon } from "./Icons";
 import { site } from "@/lib/site";
 
 const btn =
-  "flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl px-3 font-bold text-white transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500";
+  "flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-2 text-[15px] font-bold text-white sm:text-base transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500";
 
 /**
  * Telefonda ekranın altında sabit duran arama ve WhatsApp çubuğu. Reklamdan gelen

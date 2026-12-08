@@ -106,7 +106,7 @@ function DroneHero({ s, c, d, lead }: Props) {
             </a>
             <a
               href={`tel:${site.phoneTel}`}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3.5 font-semibold text-navy shadow-lg shadow-black/20 transition-colors duration-200 hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-white px-3 py-3.5 text-[15px] font-semibold text-navy sm:px-5 sm:text-base shadow-lg shadow-black/20 transition-colors duration-200 hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <Phone aria-hidden className="h-5 w-5" /> Hemen Ara: {site.phoneDisplay}
             </a>
