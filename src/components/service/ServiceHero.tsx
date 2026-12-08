@@ -21,7 +21,10 @@ type Props = {
 const waBtn =
   "inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3.5 font-semibold text-white shadow-lg shadow-emerald-500/20 transition-colors duration-200 hover:bg-[#1fb955] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500";
 
-const crumbs = (s: LocalService, d?: District): Crumb[] =>
+/** Drone sayfasında WhatsApp hazır mesajı hizmete özel açılır */
+const droneWhatsapp = `https://wa.me/${site.phoneTel.replace("+", "")}?text=${encodeURIComponent("Merhaba, drone çekimi için teklif almak istiyorum.")}`;
+
+const crumbs =(s: LocalService, d?: District): Crumb[] =>
   d ? [{ name: s.name, href: `/${s.slug}` }, { name: d.name, href: `/${s.slug}/${d.slug}` }] : [{ name: s.name, href: `/${s.slug}` }];
 const heading = (s: LocalService, d?: District) => `${d ? d.name : "İstanbul"} ${s.name}`;
 const eyebrowText = (c?: ServiceContent, d?: District) =>
@@ -98,17 +101,22 @@ function DroneHero({ s, c, d, lead }: Props) {
           </h1>
           <p className="order-4 mt-6 max-w-xl text-lg leading-relaxed text-blue-100/85 lg:mt-5">{lead ?? s.intro}</p>
           <div className="order-3 mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:mt-8">
-            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className={`${waBtn} justify-center`}>
+            <a href={droneWhatsapp} target="_blank" rel="noopener noreferrer" className={`${waBtn} justify-center`}>
               <WhatsAppIcon className="h-5 w-5" /> WhatsApp&apos;tan Teklif Al
             </a>
-            {d ? (
-              <PhoneLink dark />
-            ) : (
-              <a href="#drone-isler" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/20 px-5 py-3.5 font-semibold text-white transition-colors duration-200 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            <a
+              href={`tel:${site.phoneTel}`}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3.5 font-semibold text-navy shadow-lg shadow-black/20 transition-colors duration-200 hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <Phone aria-hidden className="h-5 w-5" /> Hemen Ara: {site.phoneDisplay}
+            </a>
+            {!d && (
+              <a href="#drone-isler" className="hidden min-h-12 items-center justify-center gap-2 rounded-xl px-3 py-3.5 font-semibold text-white underline-offset-4 transition-colors duration-200 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:inline-flex">
                 <Play aria-hidden className="h-4 w-4 fill-current" /> Çekimleri İzleyin <ArrowDown aria-hidden className="h-4 w-4" />
               </a>
             )}
           </div>
+          <p className="order-3 mt-3 text-sm font-medium text-blue-100/80">İhtiyacınızı iki cümleyle yazın, aynı gün kapsam ve fiyatla dönelim.</p>
           <div className="order-6">{c && <Highlights dark items={c.highlights} />}</div>
         </div>
 

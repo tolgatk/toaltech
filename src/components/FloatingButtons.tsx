@@ -5,9 +5,9 @@ import { site } from "@/lib/site";
 const base =
   "group flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lg transition-transform hover:scale-110 focus:outline-none focus:ring-4";
 
-export default function FloatingButtons() {
+export default function FloatingButtons({ className = "flex" }: { className?: string }) {
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-3">
+    <div className={`fixed bottom-5 right-5 z-50 flex-col gap-3 ${className}`}>
       <a
         href={site.instagram}
         target="_blank"
